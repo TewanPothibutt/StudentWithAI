@@ -40,7 +40,7 @@ function buildPayload() {
   return {
     submittedAt: new Date().toISOString(),
     nationality: formData.get('nationality')?.trim() || '',
-    studyCountry: formData.get('studyCountry')?.trim() || '',
+    university: formData.get('university')?.trim() || '',
     educationLevel: formData.get('educationLevel') || '',
     yearOfStudy: formData.get('yearOfStudy') || '',
     major: formData.get('major')?.trim() || '',
