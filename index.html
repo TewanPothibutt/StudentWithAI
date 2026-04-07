@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Higher Education Survey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero card">
+      <div>
+        <p class="eyebrow">Research Survey</p>
+        <h1>AI in Higher Education Survey</h1>
+        <p class="subtitle">
+          This survey explores how students use AI, why they use it, and whether it supports learning,
+          performance, or cognitive offloading. All scaled questions use a standardized 1–5 format to make
+          later analysis easier.
+        </p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-chip">Mobile-friendly</div>
+        <div class="meta-chip">Google Sheets ready</div>
+        <div class="meta-chip">iPad compatible</div>
+      </div>
+    </header>
+
+    <main>
+      <div class="progress-wrap card">
+        <div class="progress-head">
+          <span id="progressText">0% complete</span>
+          <span>Required questions only</span>
+        </div>
+        <div class="progress-bar" aria-hidden="true">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <form id="surveyForm" class="survey-form card">
+        <section class="form-section">
+          <h2>1. Student profile</h2>
+
+          <label for="nationality">Nationality</label>
+          <input type="text" id="nationality" name="nationality" placeholder="Example: Thai" />
+
+          <label for="studyCountry">Country of current study</label>
+          <input type="text" id="studyCountry" name="studyCountry" placeholder="Example: United States" />
+
+          <label for="educationLevel">Current education level <span class="required">*</span></label>
+          <select id="educationLevel" name="educationLevel" required>
+            <option value="">Select one</option>
+            <option>Undergraduate</option>
+            <option>Graduate</option>
+            <option>Doctoral</option>
+            <option>Other</option>
+          </select>
+
+          <label for="yearOfStudy">Year or stage of study <span class="required">*</span></label>
+          <select id="yearOfStudy" name="yearOfStudy" required>
+            <option value="">Select one</option>
+            <option>First year</option>
+            <option>Second year</option>
+            <option>Third year</option>
+            <option>Fourth year</option>
+            <option>Fifth year or above</option>
+            <option>Graduate student</option>
+            <option>Doctoral student</option>
+            <option>Other</option>
+          </select>
+
+          <label for="major">Major or field of study <span class="required">*</span></label>
+          <input type="text" id="major" name="major" required placeholder="Example: Data Science" />
+
+          <label for="techConfidence">How confident are you in your technology skills? <span class="required">*</span></label>
+          <select id="techConfidence" name="techConfidence" required>
+            <option value="">Select one</option>
+            <option value="1">1 - Not confident at all</option>
+            <option value="2">2 - Slightly confident</option>
+            <option value="3">3 - Moderately confident</option>
+            <option value="4">4 - Very confident</option>
+            <option value="5">5 - Extremely confident</option>
+          </select>
+
+          <label for="aiFamiliarity">How familiar are you with AI tools such as ChatGPT, Gemini, Copilot, or Claude? <span class="required">*</span></label>
+          <select id="aiFamiliarity" name="aiFamiliarity" required>
+            <option value="">Select one</option>
+            <option value="1">1 - Not familiar at all</option>
+            <option value="2">2 - Slightly familiar</option>
+            <option value="3">3 - Moderately familiar</option>
+            <option value="4">4 - Very familiar</option>
+            <option value="5">5 - Extremely familiar</option>
+          </select>
+
+          <label for="aiTraining">What kind of AI-related training have you received? <span class="required">*</span></label>
+          <select id="aiTraining" name="aiTraining" required>
+            <option value="">Select one</option>
+            <option>No training</option>
+            <option>Informal self-learning only</option>
+            <option>Informal help from friends or classmates</option>
+            <option>Formal training from school or work</option>
+            <option>Both formal and informal training</option>
+          </select>
+        </section>
+
+        <section class="form-section">
+          <h2>2. General AI usage</h2>
+
+          <label for="usageFrequency">How often do you use AI in your daily academic or personal life? <span class="required">*</span></label>
+          <select id="usageFrequency" name="usageFrequency" required>
+            <option value="">Select one</option>
+            <option value="1">1 - Never</option>
+            <option value="2">2 - Rarely</option>
+            <option value="3">3 - Sometimes</option>
+            <option value="4">4 - Often</option>
+            <option value="5">5 - Very often</option>
+          </select>
+
+          <fieldset>
+            <legend>In which areas do you use AI? Select all that apply. <span class="required">*</span></legend>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" name="aiAreas" value="Coursework and assignments" required-group="aiAreas" /> Coursework and assignments</label>
+              <label><input type="checkbox" name="aiAreas" value="Studying and revision" /> Studying and revision</label>
+              <label><input type="checkbox" name="aiAreas" value="Research activities" /> Research activities</label>
+              <label><input type="checkbox" name="aiAreas" value="Writing emails or formal communication" /> Writing emails or formal communication</label>
+              <label><input type="checkbox" name="aiAreas" value="Campus services or university information" /> Campus services or university information</label>
+              <label><input type="checkbox" name="aiAreas" value="Social media or content creation" /> Social media or content creation</label>
+              <label><input type="checkbox" name="aiAreas" value="Personal advice or daily life support" /> Personal advice or daily life support</label>
+              <label><input type="checkbox" name="aiAreas" value="Other" /> Other</label>
+            </div>
+            <input type="text" name="aiAreasOther" placeholder="If other, please specify" />
+          </fieldset>
+        </section>
+
+        <section class="form-section">
+          <h2>3. Type of AI usage</h2>
+          <p class="section-note">For each purpose below, select how often you use AI. Use the same 1–5 scale for every item.</p>
+
+          <div class="scale-legend">
+            <span>1 = Never</span>
+            <span>2 = Rarely</span>
+            <span>3 = Sometimes</span>
+            <span>4 = Often</span>
+            <span>5 = Very often</span>
+          </div>
+
+          <div class="matrix">
+            <div class="matrix-head">
+              <div>Purpose</div>
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+            </div>
+
+            <div class="matrix-row">
+              <div>Idea generation or brainstorming <span class="required">*</span></div>
+              <label><input type="radio" name="useBrainstorming" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useBrainstorming" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useBrainstorming" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useBrainstorming" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useBrainstorming" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Concept explanation or tutoring <span class="required">*</span></div>
+              <label><input type="radio" name="useTutoring" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useTutoring" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useTutoring" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useTutoring" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useTutoring" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Summarizing readings, slides, or notes <span class="required">*</span></div>
+              <label><input type="radio" name="useSummarizing" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useSummarizing" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useSummarizing" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useSummarizing" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useSummarizing" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Editing, rewriting, or polishing text <span class="required">*</span></div>
+              <label><input type="radio" name="useEditing" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useEditing" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useEditing" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useEditing" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useEditing" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Translation or language support <span class="required">*</span></div>
+              <label><input type="radio" name="useTranslation" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useTranslation" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useTranslation" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useTranslation" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useTranslation" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Getting feedback, practice questions, or assessment help <span class="required">*</span></div>
+              <label><input type="radio" name="useFeedback" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useFeedback" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useFeedback" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useFeedback" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useFeedback" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Research support such as topic selection or background search <span class="required">*</span></div>
+              <label><input type="radio" name="useResearch" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useResearch" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useResearch" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useResearch" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useResearch" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Writing emails or institutional communication <span class="required">*</span></div>
+              <label><input type="radio" name="useCommunication" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useCommunication" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useCommunication" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useCommunication" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useCommunication" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Generating a full solution or completing most of a task <span class="required">*</span></div>
+              <label><input type="radio" name="useFullCompletion" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="useFullCompletion" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="useFullCompletion" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="useFullCompletion" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="useFullCompletion" value="5" /><span class="score-label">5</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>4. Motivations for using AI</h2>
+          <fieldset>
+            <legend>Why do you use AI? Select all that apply. <span class="required">*</span></legend>
+            <div class="checkbox-grid">
+              <label><input type="checkbox" name="aiReasons" value="To save time" required-group="aiReasons" /> To save time</label>
+              <label><input type="checkbox" name="aiReasons" value="To improve performance" /> To improve performance</label>
+              <label><input type="checkbox" name="aiReasons" value="To work more efficiently" /> To work more efficiently</label>
+              <label><input type="checkbox" name="aiReasons" value="To reduce stress" /> To reduce stress</label>
+              <label><input type="checkbox" name="aiReasons" value="To improve understanding" /> To improve understanding</label>
+              <label><input type="checkbox" name="aiReasons" value="Because of deadline pressure" /> Because of deadline pressure</label>
+              <label><input type="checkbox" name="aiReasons" value="Because it has become a habit" /> Because it has become a habit</label>
+              <label><input type="checkbox" name="aiReasons" value="To gain a competitive advantage" /> To gain a competitive advantage</label>
+              <label><input type="checkbox" name="aiReasons" value="Other" /> Other</label>
+            </div>
+            <input type="text" name="aiReasonsOther" placeholder="If other, please specify" />
+          </fieldset>
+
+          <label for="resultExpectation">How often do AI results meet your expectations? <span class="required">*</span></label>
+          <select id="resultExpectation" name="resultExpectation" required>
+            <option value="">Select one</option>
+            <option value="1">1 - Rarely</option>
+            <option value="2">2 - Occasionally</option>
+            <option value="3">3 - About half the time</option>
+            <option value="4">4 - Often</option>
+            <option value="5">5 - Almost always</option>
+          </select>
+        </section>
+
+        <section class="form-section">
+          <h2>5. Cognitive engagement and dependency</h2>
+          <p class="section-note">Please indicate how strongly you agree or disagree with each statement. Use the same 1–5 scale for every item.</p>
+
+          <div class="scale-legend">
+            <span>1 = Strongly disagree</span>
+            <span>2 = Disagree</span>
+            <span>3 = Neutral</span>
+            <span>4 = Agree</span>
+            <span>5 = Strongly agree</span>
+          </div>
+
+          <div class="matrix">
+            <div class="matrix-head">
+              <div>Statement</div>
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+            </div>
+
+            <div class="matrix-row">
+              <div>I verify or challenge AI responses before using them. <span class="required">*</span></div>
+              <label><input type="radio" name="verifyResponses" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="verifyResponses" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="verifyResponses" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="verifyResponses" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="verifyResponses" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I substantially modify AI-generated content before I submit or use it. <span class="required">*</span></div>
+              <label><input type="radio" name="modifyContent" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="modifyContent" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="modifyContent" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="modifyContent" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="modifyContent" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I understand the material after using AI. <span class="required">*</span></div>
+              <label><input type="radio" name="understandAfterAI" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="understandAfterAI" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="understandAfterAI" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="understandAfterAI" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="understandAfterAI" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I attempt to solve problems independently before using AI. <span class="required">*</span></div>
+              <label><input type="radio" name="independentFirst" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="independentFirst" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="independentFirst" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="independentFirst" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="independentFirst" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I rely on AI to complete tasks I could otherwise do myself. <span class="required">*</span></div>
+              <label><input type="radio" name="relyOnAI" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="relyOnAI" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="relyOnAI" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="relyOnAI" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="relyOnAI" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Using AI reduces the amount of time I spend thinking deeply about a problem. <span class="required">*</span></div>
+              <label><input type="radio" name="reducedDeepThinking" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="reducedDeepThinking" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="reducedDeepThinking" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="reducedDeepThinking" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="reducedDeepThinking" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I assume AI-generated answers are correct without verification. <span class="required">*</span></div>
+              <label><input type="radio" name="assumeCorrect" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="assumeCorrect" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="assumeCorrect" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="assumeCorrect" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="assumeCorrect" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I have submitted AI-generated content that I did not fully understand. <span class="required">*</span></div>
+              <label><input type="radio" name="submittedWithoutUnderstanding" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="submittedWithoutUnderstanding" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="submittedWithoutUnderstanding" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="submittedWithoutUnderstanding" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="submittedWithoutUnderstanding" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>AI helps me complete tasks faster, but not necessarily understand them better. <span class="required">*</span></div>
+              <label><input type="radio" name="speedVsUnderstanding" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="speedVsUnderstanding" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="speedVsUnderstanding" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="speedVsUnderstanding" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="speedVsUnderstanding" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I use AI differently when my goal is learning versus finishing an assignment quickly. <span class="required">*</span></div>
+              <label><input type="radio" name="differentGoalUsage" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="differentGoalUsage" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="differentGoalUsage" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="differentGoalUsage" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="differentGoalUsage" value="5" /><span class="score-label">5</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>6. Prompting behavior and AI literacy</h2>
+          <div class="scale-legend compact-legend">
+            <span>1 = Strongly disagree</span>
+            <span>5 = Strongly agree</span>
+          </div>
+
+          <div class="matrix">
+            <div class="matrix-head">
+              <div>Statement</div>
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+            </div>
+
+            <div class="matrix-row">
+              <div>I feel confident writing effective prompts for AI tools. <span class="required">*</span></div>
+              <label><input type="radio" name="promptConfidence" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="promptConfidence" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="promptConfidence" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="promptConfidence" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="promptConfidence" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I refine my prompts iteratively to improve AI responses. <span class="required">*</span></div>
+              <label><input type="radio" name="iterativePrompting" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="iterativePrompting" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="iterativePrompting" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="iterativePrompting" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="iterativePrompting" value="5" /><span class="score-label">5</span></label>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2>7. Outcomes, ethics, and boundaries</h2>
+
+          <div class="scale-legend compact-legend">
+            <span>1 = Strongly disagree</span>
+            <span>5 = Strongly agree</span>
+          </div>
+
+          <div class="matrix">
+            <div class="matrix-head">
+              <div>Statement</div>
+              <div>1</div>
+              <div>2</div>
+              <div>3</div>
+              <div>4</div>
+              <div>5</div>
+            </div>
+
+            <div class="matrix-row">
+              <div>Using AI has improved my academic performance, such as grades or quality of work. <span class="required">*</span></div>
+              <label><input type="radio" name="improvedPerformance" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="improvedPerformance" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="improvedPerformance" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="improvedPerformance" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="improvedPerformance" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>Using AI has improved my long-term understanding of course material. <span class="required">*</span></div>
+              <label><input type="radio" name="improvedUnderstandingLongTerm" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="improvedUnderstandingLongTerm" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="improvedUnderstandingLongTerm" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="improvedUnderstandingLongTerm" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="improvedUnderstandingLongTerm" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>My school’s academic policies clearly define acceptable AI use. <span class="required">*</span></div>
+              <label><input type="radio" name="policyClarity" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="policyClarity" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="policyClarity" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="policyClarity" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="policyClarity" value="5" /><span class="score-label">5</span></label>
+            </div>
+
+            <div class="matrix-row">
+              <div>I know where I personally draw the line between acceptable and unacceptable AI use. <span class="required">*</span></div>
+              <label><input type="radio" name="personalBoundaryConfidence" value="1" required /><span class="score-label">1</span></label>
+              <label><input type="radio" name="personalBoundaryConfidence" value="2" /><span class="score-label">2</span></label>
+              <label><input type="radio" name="personalBoundaryConfidence" value="3" /><span class="score-label">3</span></label>
+              <label><input type="radio" name="personalBoundaryConfidence" value="4" /><span class="score-label">4</span></label>
+              <label><input type="radio" name="personalBoundaryConfidence" value="5" /><span class="score-label">5</span></label>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>You are given a challenging assignment with a tight deadline. Which approach best describes what you would most likely do first? <span class="required">*</span></legend>
+            <label><input type="radio" name="deadlineScenario" value="Attempt independently first, then use AI" required /> Attempt independently first, then use AI</label>
+            <label><input type="radio" name="deadlineScenario" value="Use AI immediately for guidance" /> Use AI immediately for guidance</label>
+            <label><input type="radio" name="deadlineScenario" value="Use AI to generate a full solution" /> Use AI to generate a full solution</label>
+            <label><input type="radio" name="deadlineScenario" value="Collaborate with peers before using AI" /> Collaborate with peers before using AI</label>
+            <label><input type="radio" name="deadlineScenario" value="Ask the instructor or teaching assistant first" /> Ask the instructor or teaching assistant first</label>
+          </fieldset>
+
+          <label for="firstHelpSource">When you need help with technology or information about a place you have never been to, who do you usually ask first? <span class="required">*</span></label>
+          <select id="firstHelpSource" name="firstHelpSource" required>
+            <option value="">Select one</option>
+            <option>Friend or relative</option>
+            <option>Search engine</option>
+            <option>AI tool</option>
+            <option>University staff or official source</option>
+            <option>Other</option>
+          </select>
+          <input type="text" name="firstHelpSourceOther" placeholder="If other, please specify" />
+
+          <label for="ethicalBoundary">Where do you personally draw the line between acceptable and unacceptable AI use?</label>
+          <textarea id="ethicalBoundary" name="ethicalBoundary" rows="4" placeholder="Example: AI is acceptable for brainstorming and editing, but not for submitting work I do not understand."></textarea>
+
+          <label for="otherImpact">Any other impact of AI on your learning or daily life that you would like to share?</label>
+          <textarea id="otherImpact" name="otherImpact" rows="4" placeholder="Optional"></textarea>
+        </section>
+
+        <section class="form-section consent-section">
+          <label class="consent-label">
+            <input type="checkbox" id="consent" name="consent" required />
+            I confirm that my responses may be used for academic research purposes. <span class="required">*</span>
+          </label>
+        </section>
+
+        <button id="submitBtn" type="submit">Submit Survey</button>
+        <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
