@@ -37,7 +37,7 @@ function validateCheckboxGroupRequirements() {
 function buildPayload() {
   const formData = new FormData(surveyForm);
 
-  return {
+  return { 
     submittedAt: new Date().toISOString(),
     nationality: formData.get('nationality')?.trim() || '',
     university: formData.get('university')?.trim() || '',
